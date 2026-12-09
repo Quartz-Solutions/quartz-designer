@@ -132,8 +132,10 @@ export class QuartzCanvas {
     const h = heightMm * PX_PER_MM
     const pad = this.options.padding ?? 24
     const zoom = this.options.zoom ?? 'fit'
-    const available = Math.max(100, this.container.clientWidth - pad * 2)
-    this.zoomValue = zoom === 'fit' ? Math.min(2, available / w) || 1 : zoom
+    // Fit the whole page: a tall receipt fits the height, a wide certificate the width.
+    const availableW = Math.max(100, this.container.clientWidth - pad * 2)
+    const availableH = this.container.clientHeight > 0 ? Math.max(160, this.container.clientHeight - pad * 2) : Infinity
+    this.zoomValue = zoom === 'fit' ? Math.min(2, availableW / w, availableH / h) || 1 : zoom
     this.scaler.style.transform = `scale(${this.zoomValue})`
     this.sheet.style.width = `${w * this.zoomValue}px`
     this.sheet.style.height = `${h * this.zoomValue}px`
