@@ -40,8 +40,8 @@ export function safeUrl(url: string | null | undefined): string | null {
   return typeof url === 'string' && url.length <= 2_000_000 && SAFE_URL.test(url) ? url : null
 }
 
-/** CSS may never close the <style> element it is placed in. */
-const safeCss = (css: string) => css.replace(/<\/?(style|script)/gi, '')
+/** CSS may never close the <style> element it is placed in: every < becomes the CSS escape \\3c. */
+const safeCss = (css: string) => css.replace(/</g, '\\3c ')
 
 const COLOUR = /^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i
 /** A hex colour, or the fallback: style values never carry anything else. */

@@ -97,9 +97,12 @@ describe('render', () => {
       expect(doc).not.toContain('<script>alert')
     }
     expect(renderDocument(t, { locale: 'en', resolveAsset: () => 'https://cdn.test/bg.png' })).toContain('background-image:url("https://cdn.test/bg.png")')
-    const doc = renderDocument(t, { locale: 'en', css: 'body{}</style><script>alert(1)</script>' })
-    expect(doc.match(/<\/style>/g)).toHaveLength(1)
-    expect(doc).not.toContain('<script>alert')
+    for (const css of ['body{}</style><script>alert(1)</script>', 'body{}</st</styleyle><img src=x onerror=alert(1)>']) {
+      const doc = renderDocument(t, { locale: 'en', css })
+      expect(doc.match(/<\/style>/g)).toHaveLength(1)
+      expect(doc).not.toContain('<script>alert')
+      expect(doc).not.toContain('<img src=x')
+    }
   })
 
   it('draws a QR code as an SVG path', () => {
