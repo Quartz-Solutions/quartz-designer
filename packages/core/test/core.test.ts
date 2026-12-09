@@ -31,6 +31,16 @@ describe('validateTemplate', () => {
     expect(codes).toEqual(expect.arrayContaining(['unknown_variable', 'colour', 'off_page']))
   })
 
+  it('checks asset ids on the page and on images', () => {
+    const t = createTemplate()
+    t.page.background.assetId = 'a") x'
+    const img = createElement('image', t)
+    if (img.type === 'image') img.assetId = '../etc/passwd'
+    t.elements.push(img)
+    const paths = validateTemplate(t).issues.map((i) => i.path)
+    expect(paths).toEqual(expect.arrayContaining(['page.background.assetId', 'elements[0].assetId']))
+  })
+
   it('refuses things that are not templates', () => {
     expect(validateTemplate(null).valid).toBe(false)
     expect(validateTemplate({ schemaVersion: 2 }).valid).toBe(false)
@@ -75,6 +85,21 @@ describe('render', () => {
     expect(doc).not.toContain('javascript:')
     const ok = renderDocument(t, { locale: 'en', resolveAsset: () => 'https://cdn.example.com/a.png' })
     expect(ok).toContain('src="https://cdn.example.com/a.png"')
+  })
+
+  it('rejects URLs that could leave CSS url() or the style element, and strips </style> from extra CSS', () => {
+    const t = createTemplate()
+    t.page.background.assetId = 'bg'
+    const evil = ['https://x.test/a.png");}</style><script>alert(1)</script>', 'https://x.test/a.png) , url(https://evil.test', "/a.png'", 'https://x.test/a b.png']
+    for (const url of evil) {
+      const doc = renderDocument(t, { locale: 'en', resolveAsset: () => url })
+      expect(doc).not.toContain('background-image')
+      expect(doc).not.toContain('<script>alert')
+    }
+    expect(renderDocument(t, { locale: 'en', resolveAsset: () => 'https://cdn.test/bg.png' })).toContain('background-image:url("https://cdn.test/bg.png")')
+    const doc = renderDocument(t, { locale: 'en', css: 'body{}</style><script>alert(1)</script>' })
+    expect(doc.match(/<\/style>/g)).toHaveLength(1)
+    expect(doc).not.toContain('<script>alert')
   })
 
   it('draws a QR code as an SVG path', () => {

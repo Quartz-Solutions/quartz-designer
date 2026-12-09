@@ -25,15 +25,23 @@ export interface DocumentOptions extends RenderOptions {
   title?: string
 }
 
-const SAFE_URL = /^(https?:\/\/|\/(?!\/)|blob:|data:image\/(png|jpe?g|webp|gif);base64,)/i
+const SAFE_URL = /^(https?:\/\/[^\s"'()<>\\`]+|\/(?!\/)[^\s"'()<>\\`]*|blob:[^\s"'()<>\\`]+|data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+/=]+)$/i
 
 export function escapeHtml(value: string): string {
   return value.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!)
 }
 
-function safeUrl(url: string | null | undefined): string | null {
-  return url && SAFE_URL.test(url) ? url : null
+/**
+ * A URL the page may load: http(s), a same-site path, blob: or a base64
+ * image. The whole value is checked and may not hold quotes, brackets,
+ * spaces or backslashes, so it is safe inside an attribute and in CSS url().
+ */
+export function safeUrl(url: string | null | undefined): string | null {
+  return typeof url === 'string' && url.length <= 2_000_000 && SAFE_URL.test(url) ? url : null
 }
+
+/** CSS may never close the <style> element it is placed in. */
+const safeCss = (css: string) => css.replace(/<\/?(style|script)/gi, '')
 
 const COLOUR = /^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i
 /** A hex colour, or the fallback: style values never carry anything else. */
@@ -144,7 +152,7 @@ export function elementInnerHtml(el: DesignElement, template: Template, options:
 export function pageCss(template: Template, options: Pick<RenderOptions, 'resolveAsset'> = {}): string {
   const bg = template.page.background
   const url = bg.assetId && options.resolveAsset ? safeUrl(options.resolveAsset(bg.assetId)) : null
-  return `.qd-page{position:relative;overflow:hidden;width:${mm(template.page.widthMm)};height:${mm(template.page.heightMm)};background-color:${col(bg.color, '#ffffff')};${url ? `background-image:url("${url.replace(/"/g, '%22')}");background-size:cover;background-position:center;` : ''}-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  return `.qd-page{position:relative;overflow:hidden;width:${mm(template.page.widthMm)};height:${mm(template.page.heightMm)};background-color:${col(bg.color, '#ffffff')};${url ? `background-image:url("${url}");background-size:cover;background-position:center;` : ''}-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .qd-el{position:absolute}
 .qd-text{width:100%;height:100%;display:flex;align-items:center;overflow:hidden}
 .qd-text-in{width:100%;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -179,8 +187,8 @@ export function renderDocument(template: Template, options: DocumentOptions): st
   return `<!doctype html><html lang="${escapeHtml(options.locale)}" dir="${isRtl(options.locale) ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><title>${escapeHtml(options.title ?? 'Document')}</title><style>
 @page{size:${mm(template.page.widthMm)} ${mm(template.page.heightMm)};margin:0}
 html,body{margin:0;padding:0}
-${pageCss(template, opts)}
-${options.css ?? ''}
+${safeCss(pageCss(template, opts))}
+${safeCss(options.css ?? '')}
 </style></head><body>${renderPage(template, opts)}<script>(${fitTextSource})(document)</script></body></html>`
 }
 

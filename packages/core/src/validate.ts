@@ -45,6 +45,7 @@ export function validateTemplate(input: unknown, options: ValidateOptions = {}):
       if (!isNum(page[k]) || page[k] < 20 || page[k] > 1200) add(`page.${k}`, 'range', 'The page must be between 20 and 1200 mm.')
     }
     if (!page.background || !COLOUR.test(String(page.background.color))) add('page.background.color', 'colour', 'Use a hex colour such as #ffffff.')
+    if (page.background && !assetOk(page.background.assetId)) add('page.background.assetId', 'type', 'Asset ids use letters, digits, - and _ only.')
   }
 
   const locales = Array.isArray(t.locales) ? t.locales : []
@@ -86,6 +87,7 @@ export function validateTemplate(input: unknown, options: ValidateOptions = {}):
       if (!style || !isNum(style.fontSize) || style.fontSize < 4 || style.fontSize > 200) add(`${p}.style.fontSize`, 'range', 'Font size must be 4–200 pt.')
       if (!style || !COLOUR.test(String(style.color))) add(`${p}.style.color`, 'colour', 'Use a hex colour.')
     }
+    if ((el.type === 'image' || el.type === 'signature') && !assetOk(el.assetId)) add(`${p}.assetId`, 'type', 'Asset ids use letters, digits, - and _ only.')
     if (el.type === 'qr') {
       checkText(el.value, `${p}.value`)
       if (!COLOUR.test(String(el.color)) || !COLOUR.test(String(el.background))) add(p, 'colour', 'Use hex colours.')
@@ -97,6 +99,11 @@ export function validateTemplate(input: unknown, options: ValidateOptions = {}):
   })
 
   return { valid: issues.length === 0, issues }
+}
+
+const ASSET_ID = /^[A-Za-z0-9_-]{1,64}$/
+function assetOk(v: unknown): boolean {
+  return v === null || v === undefined || (typeof v === 'string' && ASSET_ID.test(v))
 }
 
 function isNum(v: unknown): v is number {
