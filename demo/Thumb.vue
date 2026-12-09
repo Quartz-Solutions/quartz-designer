@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { fitText, pageCss, renderPage, type Template, type VariableData } from '@quartz-designer/core'
+import { fitText, pageCss, renderPage, type Template, type VariableData } from '@quartz-solutions/designer-core'
 import { onMounted, ref, watch } from 'vue'
 import { DEMO_ASSETS, LOGO } from './sample'
 

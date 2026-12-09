@@ -1,5 +1,5 @@
 {
-  "name": "@quartz-designer/vue",
+  "name": "@quartz-solutions/designer-vue",
   "version": "0.1.0",
   "description": "Vue 3 component for Quartz-Designer: <QuartzDesigner v-model=\"template\" />.",
   "license": "MIT",
@@ -14,7 +14,8 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "README.md"
   ],
   "sideEffects": false,
   "scripts": {
@@ -25,8 +26,8 @@
     "vue": "^3.3.0"
   },
   "dependencies": {
-    "@quartz-designer/core": "workspace:^",
-    "@quartz-designer/element": "workspace:^"
+    "@quartz-solutions/designer-core": "workspace:^",
+    "@quartz-solutions/designer-element": "workspace:^"
   },
   "author": "Quartz Solutions",
   "repository": {
@@ -34,5 +35,21 @@
     "url": "git+https://github.com/Quartz-Solutions/quartz-designer.git",
     "directory": "packages/vue"
   },
-  "homepage": "https://github.com/Quartz-Solutions/quartz-designer#readme"
+  "homepage": "https://github.com/Quartz-Solutions/quartz-designer#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "certificate",
+    "designer",
+    "editor",
+    "drag-and-drop",
+    "pdf",
+    "print",
+    "rtl",
+    "arabic",
+    "template",
+    "web-component",
+    "vue"
+  ]
 }

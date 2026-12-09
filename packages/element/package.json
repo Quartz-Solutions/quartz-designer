@@ -1,5 +1,5 @@
 {
-  "name": "@quartz-designer/element",
+  "name": "@quartz-solutions/designer-element",
   "version": "0.1.0",
   "description": "<quartz-designer>: the Quartz-Designer editor as a web component, for any framework or plain HTML.",
   "license": "MIT",
@@ -18,7 +18,8 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "README.md"
   ],
   "sideEffects": [
     "./dist/define.js"
@@ -28,7 +29,7 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@quartz-designer/core": "workspace:^",
+    "@quartz-solutions/designer-core": "workspace:^",
     "lit": "^3.3.0"
   },
   "author": "Quartz Solutions",
@@ -37,5 +38,20 @@
     "url": "git+https://github.com/Quartz-Solutions/quartz-designer.git",
     "directory": "packages/element"
   },
-  "homepage": "https://github.com/Quartz-Solutions/quartz-designer#readme"
+  "homepage": "https://github.com/Quartz-Solutions/quartz-designer#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "certificate",
+    "designer",
+    "editor",
+    "drag-and-drop",
+    "pdf",
+    "print",
+    "rtl",
+    "arabic",
+    "template",
+    "web-component"
+  ]
 }

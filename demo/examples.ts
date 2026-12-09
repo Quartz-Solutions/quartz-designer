@@ -12,7 +12,7 @@ import {
   type TextStyle,
   type VariableData,
   type VariableDefinition,
-} from '@quartz-designer/core'
+} from '@quartz-solutions/designer-core'
 
 /** One ready-made design with the variables it uses and believable sample data. */
 export interface Example {

@@ -44,7 +44,7 @@ importers:
 
   packages/element:
     dependencies:
-      '@quartz-designer/core':
+      '@quartz-solutions/designer-core':
         specifier: workspace:^
         version: link:../core
       lit:
@@ -53,10 +53,10 @@ importers:
 
   packages/vue:
     dependencies:
-      '@quartz-designer/core':
+      '@quartz-solutions/designer-core':
         specifier: workspace:^
         version: link:../core
-      '@quartz-designer/element':
+      '@quartz-solutions/designer-element':
         specifier: workspace:^
         version: link:../element
       vue:

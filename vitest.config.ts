@@ -6,8 +6,8 @@ const src = (p: string) => fileURLToPath(new URL(`./packages/${p}`, import.meta.
 export default defineConfig({
   resolve: {
     alias: {
-      '@quartz-designer/core': src('core/src/index.ts'),
-      '@quartz-designer/element': src('element/src/index.ts'),
+      '@quartz-solutions/designer-core': src('core/src/index.ts'),
+      '@quartz-solutions/designer-element': src('element/src/index.ts'),
     },
   },
   test: { environment: 'jsdom', include: ['packages/*/test/**/*.test.ts'] },

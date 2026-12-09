@@ -8,10 +8,10 @@ export default defineConfig({
   plugins: [vue()],
   resolve: {
     alias: {
-      '@quartz-designer/core': src('core/src/index.ts'),
-      '@quartz-designer/element/define': src('element/src/define.ts'),
-      '@quartz-designer/element': src('element/src/index.ts'),
-      '@quartz-designer/vue': src('vue/src/index.ts'),
+      '@quartz-solutions/designer-core': src('core/src/index.ts'),
+      '@quartz-solutions/designer-element/define': src('element/src/define.ts'),
+      '@quartz-solutions/designer-element': src('element/src/index.ts'),
+      '@quartz-solutions/designer-vue': src('vue/src/index.ts'),
     },
   },
   build: { rollupOptions: { input: { vanilla: fileURLToPath(new URL('index.html', import.meta.url)), vue: fileURLToPath(new URL('vue.html', import.meta.url)) } } },

@@ -1,4 +1,4 @@
-import { createElement, createTemplate, type Template, type TextElement } from '@quartz-designer/core'
+import { createElement, createTemplate, type Template, type TextElement } from '@quartz-solutions/designer-core'
 
 /** A gold landscape certificate in English and Arabic. */
 export function sampleCertificate(): Template {

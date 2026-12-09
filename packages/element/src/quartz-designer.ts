@@ -12,7 +12,7 @@ import {
   type Template,
   type VariableData,
   type VariableDefinition,
-} from '@quartz-designer/core'
+} from '@quartz-solutions/designer-core'
 import { LitElement, html, nothing, type PropertyValues, type TemplateResult } from 'lit'
 import { ref } from 'lit/directives/ref.js'
 import { icons } from './icons'

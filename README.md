@@ -10,9 +10,9 @@ Works in any framework, or none.
 
 | Package | What it is |
 |---|---|
-| `@quartz-designer/core` | Framework-free engine: template schema, validator, HTML renderer, editor state with undo, and the canvas (drag, resize, rotate, snap via [Moveable](https://github.com/daybrush/moveable)). `@quartz-designer/core/render` is the server-safe part (no DOM editor). |
-| `@quartz-designer/element` | `<quartz-designer>` web component with the full editor UI. |
-| `@quartz-designer/vue` | `<QuartzDesigner v-model="template" />` for Vue 3. |
+| `@quartz-solutions/designer-core` | Framework-free engine: template schema, validator, HTML renderer, editor state with undo, and the canvas (drag, resize, rotate, snap via [Moveable](https://github.com/daybrush/moveable)). `@quartz-solutions/designer-core/render` is the server-safe part (no DOM editor). |
+| `@quartz-solutions/designer-element` | `<quartz-designer>` web component with the full editor UI. |
+| `@quartz-solutions/designer-vue` | `<QuartzDesigner v-model="template" />` for Vue 3. |
 
 ## Use it
 
@@ -20,7 +20,7 @@ Plain HTML / any framework:
 
 ```html
 <script type="module">
-  import '@quartz-designer/element/define'
+  import '@quartz-solutions/designer-element/define'
   const d = document.querySelector('quartz-designer')
   d.template = myTemplate
   d.addEventListener('qd-change', (e) => save(e.detail))
@@ -38,7 +38,7 @@ Vue 3:
 Headless (build your own panels):
 
 ```ts
-import { QuartzEditor, QuartzCanvas } from '@quartz-designer/core'
+import { QuartzEditor, QuartzCanvas } from '@quartz-solutions/designer-core'
 const editor = new QuartzEditor(template)
 new QuartzCanvas(document.getElementById('page')!, editor)
 editor.on('change', save)
@@ -48,7 +48,7 @@ PDF on a server: render the final HTML and print it with headless Chrome
 (Gotenberg, Puppeteer, Browsershot). Embed fonts with `css`.
 
 ```ts
-import { renderDocument, validateTemplate } from '@quartz-designer/core/render'
+import { renderDocument, validateTemplate } from '@quartz-solutions/designer-core/render'
 if (!validateTemplate(template, { variables: allowed }).valid) throw new Error('bad template')
 const html = renderDocument(template, { locale: 'ar', data, resolveAsset, logoUrl, css: fontFaces })
 ```

@@ -1,4 +1,4 @@
-import { createTemplate, type Template } from '@quartz-designer/core'
+import { createTemplate, type Template } from '@quartz-solutions/designer-core'
 import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import { nextTick, ref } from 'vue'

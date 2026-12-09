@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { QuartzDesigner, renderDocument, validateTemplate, type Template } from '@quartz-designer/vue'
+import { QuartzDesigner, renderDocument, validateTemplate, type Template } from '@quartz-solutions/designer-vue'
 import { computed, ref, shallowRef, watch, watchEffect } from 'vue'
 import { EXAMPLES, sampleOf, type Example } from './examples'
 import { DEMO_ASSETS, LOGO, LOGO_LIGHT, uploadInBrowser } from './sample'

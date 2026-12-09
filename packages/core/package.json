@@ -1,5 +1,5 @@
 {
-  "name": "@quartz-designer/core",
+  "name": "@quartz-solutions/designer-core",
   "version": "0.1.0",
   "description": "Framework-free engine of Quartz-Designer: template schema, validator, HTML renderer and the drag-and-drop canvas.",
   "license": "MIT",
@@ -18,7 +18,8 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "README.md"
   ],
   "sideEffects": false,
   "scripts": {
@@ -35,5 +36,20 @@
     "url": "git+https://github.com/Quartz-Solutions/quartz-designer.git",
     "directory": "packages/core"
   },
-  "homepage": "https://github.com/Quartz-Solutions/quartz-designer#readme"
+  "homepage": "https://github.com/Quartz-Solutions/quartz-designer#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "certificate",
+    "designer",
+    "editor",
+    "drag-and-drop",
+    "pdf",
+    "print",
+    "rtl",
+    "arabic",
+    "template",
+    "web-component"
+  ]
 }

@@ -1,10 +1,10 @@
-import type { Labels, QuartzDesignerElement, UploadAsset } from '@quartz-designer/element'
-import { defineQuartzDesigner } from '@quartz-designer/element'
-import type { Locale, QuartzEditor, Template, VariableData, VariableDefinition } from '@quartz-designer/core'
+import type { Labels, QuartzDesignerElement, UploadAsset } from '@quartz-solutions/designer-element'
+import { defineQuartzDesigner } from '@quartz-solutions/designer-element'
+import type { Locale, QuartzEditor, Template, VariableData, VariableDefinition } from '@quartz-solutions/designer-core'
 import { defineComponent, h, onBeforeUnmount, onMounted, ref, shallowRef, watch, type PropType } from 'vue'
 
 export type { Labels, UploadAsset }
-export * from '@quartz-designer/core'
+export * from '@quartz-solutions/designer-core'
 
 /**
  * <QuartzDesigner v-model="template" />: the Vue face of <quartz-designer>.
