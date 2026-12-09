@@ -63,8 +63,9 @@ Everything the renderer writes is escaped, and style values are reduced to safe
 colours, numbers and keywords, so a template from a file cannot inject markup.
 Still validate untrusted templates on the server.
 
+The default look follows the Quartz brand (ochre on paper, square corners).
 Theme with CSS variables on the element: `--qd-primary`, `--qd-bg`, `--qd-surface`,
-`--qd-fg`, `--qd-muted`, `--qd-border`, `--qd-danger`, `--qd-radius`, `--qd-font`;
+`--qd-fg`, `--qd-muted`, `--qd-border`, `--qd-danger`, `--qd-radius`, `--qd-control-radius`, `--qd-font`, `--qd-mono`;
 `theme="dark|light"` or follow the system.
 
 ## Develop

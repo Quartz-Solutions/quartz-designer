@@ -165,3 +165,14 @@ describe('QuartzEditor', () => {
     expect(editor.locale).toBe('ar')
   })
 })
+
+describe('italic text', () => {
+  it('is italic in English and upright in Arabic', () => {
+    const t = createTemplate({ kind: 'certificate' })
+    const el = createElement('text', t)
+    if (el.type === 'text') el.style.italic = true
+    t.elements = [el]
+    expect(renderPage(t, { locale: 'en', data: {} })).toContain('font-style:italic')
+    expect(renderPage(t, { locale: 'ar', data: {} })).not.toContain('font-style:italic')
+  })
+})

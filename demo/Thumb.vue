@@ -34,5 +34,5 @@ watch(() => [props.template, props.locale, props.sample], draw)
 </template>
 
 <style scoped>
-.thumb { overflow: hidden; border-radius: 6px; box-shadow: 0 1px 2px rgba(15, 23, 42, .08), 0 4px 14px rgba(15, 23, 42, .1); background: #fff; flex: none; }
+.thumb { overflow: hidden; box-shadow: 0 1px 2px rgba(27, 24, 19, .08), 0 6px 16px rgba(27, 24, 19, .12); background: #fff; flex: none; }
 </style>

@@ -63,16 +63,16 @@ const lock = <T extends DesignElement>(el: T): T => ({ ...el, locked: true })
 // ---- 1. Certificate --------------------------------------------------------
 function certificate(): Example {
   const t = createTemplate({ kind: 'certificate' })
-  t.page.background.color = '#fffdf7'
+  t.page.background.color = '#f8f4eb'
   t.elements = [
-    lock(rect('Outer frame', [7, 7, 283, 196], { stroke: '#c9a227', strokeWidthMm: 1.6, borderStyle: 'double' })),
-    lock(rect('Inner frame', [12, 12, 273, 186], { stroke: '#e8d9a8', strokeWidthMm: 0.3 })),
+    lock(rect('Outer frame', [7, 7, 283, 196], { stroke: '#9a5d16', strokeWidthMm: 1.6, borderStyle: 'double' })),
+    lock(rect('Inner frame', [12, 12, 273, 186], { stroke: '#dfaa5b', strokeWidthMm: 0.3 })),
     logo([128.5, 20, 40, 16]),
-    text('Title', [30, 42, 237, 18], 'CERTIFICATE OF COMPLETION', 'شهادة إتمام', { fontFamily: 'Cairo', fontSize: 30, fontWeight: 700, align: 'center', letterSpacing: 1.5 }),
-    line('Ornament', [118.5, 63, 60, 0.6], { stroke: '#c9a227', strokeWidthMm: 0.6, borderStyle: 'solid' }),
-    text('Lead line', [30, 68, 237, 9], 'This certifies that', 'نشهد بأن', { fontSize: 13, color: '#4b5563', align: 'center' }),
-    text('Recipient name', [30, 79, 237, 20], '{{recipient.name}}', '{{recipient.name}}', { fontFamily: 'Cairo', fontSize: 30, fontWeight: 700, color: '#16787f', align: 'center' }),
-    text('Activity', [40, 102, 217, 18], 'has successfully completed {{activity.title}} with a score of {{score}} on {{issued_at}}.', 'قد أتمّ بنجاح {{activity.title}} بدرجة {{score}} بتاريخ {{issued_at}}.', { fontSize: 12.5, color: '#374151', align: 'center', fit: 'wrap' }),
+    text('Title', [30, 42, 237, 18], 'Certificate of Completion', 'شهادة إتمام', { fontFamily: 'Fraunces', fontSize: 34, fontWeight: 600, color: '#1b1813', align: 'center', letterSpacing: -0.3 }),
+    line('Ornament', [118.5, 63, 60, 0.6], { stroke: '#dfaa5b', strokeWidthMm: 0.6, borderStyle: 'solid' }),
+    text('Lead line', [30, 68, 237, 9], 'THIS CERTIFIES THAT', 'نشهد بأن', { fontFamily: 'JetBrains Mono', fontSize: 9.5, color: '#6b655b', align: 'center', letterSpacing: 2 }),
+    text('Recipient name', [30, 79, 237, 20], '{{recipient.name}}', '{{recipient.name}}', { fontFamily: 'Fraunces', fontSize: 36, fontWeight: 500, italic: true, color: '#9a5d16', align: 'center' }),
+    text('Activity', [40, 102, 217, 18], 'has successfully completed {{activity.title}} with a score of {{score}} on {{issued_at}}.', 'قد أتمّ بنجاح {{activity.title}} بدرجة {{score}} بتاريخ {{issued_at}}.', { fontSize: 12.5, color: '#3d3830', align: 'center', fit: 'wrap' }),
     signature('Signature', [32, 150, 64, 30], 'Omar Haddad · Chief Information Security Officer', 'عمر حداد · مدير أمن المعلومات'),
     qr('QR code', [246, 150, 28, 28], '{{certificate.verify_url}}'),
     text('Certificate code', [196, 180, 78, 6], 'Code {{certificate.code}}', 'الرمز {{certificate.code}}', { fontSize: 7.5, color: '#6b7280', align: 'end' }),
@@ -191,16 +191,16 @@ function retailReceipt(): Example {
 function eventPass(): Example {
   const t = page(105, 148, 'pass')
   t.elements = [
-    rect('Header', [0, 0, 105, 44], { fill: '#16787f' }),
+    rect('Header', [0, 0, 105, 44], { fill: '#1b1813' }),
     lock(rect('Lanyard slot', [40, 4, 25, 4], { stroke: '#ffffff', strokeWidthMm: 0.4, radiusMm: 2 })),
-    text('Event', [6, 12, 93, 14], '{{event.name}}', '{{event.name}}', { fontFamily: 'Cairo', fontSize: 17, fontWeight: 700, color: '#ffffff', align: 'center', fit: 'shrink' }),
-    text('When and where', [6, 27, 93, 13], '{{event.date}}\n{{event.venue}}', '{{event.date}}\n{{event.venue}}', { fontSize: 8.5, color: '#d1fae5', align: 'center', fit: 'wrap' }),
+    text('Event', [6, 12, 93, 14], '{{event.name}}', '{{event.name}}', { fontFamily: 'Fraunces', fontSize: 18, fontWeight: 600, color: '#f5f1e8', align: 'center', fit: 'shrink' }),
+    text('When and where', [6, 27, 93, 13], '{{event.date}}\n{{event.venue}}', '{{event.date}}\n{{event.venue}}', { fontSize: 8.5, color: '#dfaa5b', align: 'center', fit: 'wrap' }),
     text('Attendee', [6, 50, 93, 14], '{{attendee.name}}', '{{attendee.name}}', { fontFamily: 'Cairo', fontSize: 20, fontWeight: 700, align: 'center' }),
     text('Company', [6, 64, 93, 7], '{{attendee.title}} · {{attendee.company}}', '{{attendee.title}} · {{attendee.company}}', { fontSize: 9, color: '#4b5563', align: 'center' }),
     qr('Pass QR', [30, 74, 45, 45], '{{pass.token}}'),
     text('Pass id', [6, 119, 93, 5], 'Pass {{pass.id}} · Gate {{pass.gate}}', 'البطاقة {{pass.id}} · البوابة {{pass.gate}}', { fontSize: 7, color: '#6b7280', align: 'center' }),
-    rect('Role band', [0, 128, 105, 20], { fill: '#f59e0b' }),
-    text('Role', [6, 130, 93, 16], '{{attendee.role}}', '{{attendee.role}}', { fontFamily: 'Cairo', fontSize: 18, fontWeight: 700, color: '#111827', align: 'center', letterSpacing: 2 }),
+    rect('Role band', [0, 128, 105, 20], { fill: '#9a5d16' }),
+    text('Role', [6, 130, 93, 16], '{{attendee.role}}', '{{attendee.role}}', { fontFamily: 'JetBrains Mono', fontSize: 15, fontWeight: 700, color: '#f5f1e8', align: 'center', letterSpacing: 4 }),
   ]
   return {
     id: 'event-pass',
@@ -227,13 +227,13 @@ function eventPass(): Example {
 function businessCard(): Example {
   const t = page(85, 55, 'card')
   t.elements = [
-    rect('Accent', [0, 0, 4, 55], { fill: '#16787f' }),
-    text('Name', [9, 8, 48, 8], '{{card.name}}', '{{card.name}}', { fontFamily: 'Cairo', fontSize: 13, fontWeight: 700 }),
-    text('Title', [9, 16, 48, 5], '{{card.title}}', '{{card.title}}', { fontSize: 7.5, color: '#16787f', fontWeight: 600 }),
-    line('Rule', [9, 24, 18, 0.4], { stroke: '#16787f', borderStyle: 'solid', strokeWidthMm: 0.5 }),
+    rect('Accent', [0, 0, 4, 55], { fill: '#9a5d16' }),
+    text('Name', [9, 8, 48, 8], '{{card.name}}', '{{card.name}}', { fontFamily: 'Fraunces', fontSize: 14, fontWeight: 600, color: '#1b1813' }),
+    text('Title', [9, 16, 48, 5], '{{card.title}}', '{{card.title}}', { fontFamily: 'JetBrains Mono', fontSize: 6, color: '#9a5d16', letterSpacing: 0.6 }),
+    line('Rule', [9, 24, 18, 0.4], { stroke: '#dfaa5b', borderStyle: 'solid', strokeWidthMm: 0.5 }),
     text('Contact', [9, 28, 50, 19], '{{card.phone}}\n{{card.email}}\n{{card.website}}', '{{card.phone}}\n{{card.email}}\n{{card.website}}', { fontSize: 7, color: '#374151', lineHeight: 1.6, fit: 'wrap' }),
     logo([61, 6, 19, 9]),
-    qr('vCard QR', [61, 27, 19, 19], '{{card.vcard_url}}', '#16787f'),
+    qr('vCard QR', [61, 27, 19, 19], '{{card.vcard_url}}', '#1b1813'),
   ]
   return {
     id: 'business-card',
@@ -290,21 +290,21 @@ function giftVoucher(): Example {
 // ---- 7. Award ----------------------------------------------------------------
 function award(): Example {
   const t = createTemplate({ kind: 'certificate', orientation: 'portrait' })
-  t.page.background.color = '#0f172a'
-  const gold = '#d4af37'
+  t.page.background.color = '#1b1813'
+  const gold = '#dfaa5b'
   t.elements = [
     lock(rect('Frame', [9, 9, 192, 279], { stroke: gold, strokeWidthMm: 1.4, borderStyle: 'double' })),
-    logo([85, 26, 40, 16]),
+    { ...base('Logo (light)', [85, 26, 40, 16]), type: 'image', assetId: 'demo-logo-light', fit: 'contain', opacity: 1 } as DesignElement,
     text('Overline', [20, 56, 170, 8], 'IN RECOGNITION OF OUTSTANDING CONTRIBUTION', 'تقديرًا للإسهام المتميّز', { fontSize: 9, color: gold, align: 'center', letterSpacing: 2.5 }),
-    text('Title', [20, 68, 170, 36], 'Employee\nof the Month', 'موظف\nالشهر', { fontFamily: 'Amiri', fontSize: 40, fontWeight: 700, color: '#ffffff', align: 'center', lineHeight: 1.05, fit: 'wrap' }),
+    text('Title', [20, 68, 170, 36], 'Employee\nof the Month', 'موظف\nالشهر', { fontFamily: 'Fraunces', fontSize: 42, fontWeight: 500, color: '#f5f1e8', align: 'center', lineHeight: 1.05, fit: 'wrap' }),
     line('Ornament', [80, 110, 50, 0.6], { stroke: gold, borderStyle: 'solid', strokeWidthMm: 0.6 }),
-    text('Presented to', [20, 118, 170, 8], 'Presented to', 'تُمنح إلى', { fontSize: 11, color: '#cbd5e1', align: 'center' }),
-    text('Name', [20, 128, 170, 20], '{{award.name}}', '{{award.name}}', { fontFamily: 'Amiri', fontSize: 32, fontWeight: 700, color: gold, align: 'center' }),
-    text('Department', [20, 149, 170, 8], '{{award.department}} · {{award.month}}', '{{award.department}} · {{award.month}}', { fontSize: 11, color: '#e2e8f0', align: 'center' }),
-    text('Citation', [32, 164, 146, 34], '{{award.citation}}', '{{award.citation}}', { fontSize: 11, italic: true, color: '#cbd5e1', align: 'center', fit: 'wrap', lineHeight: 1.6 }),
-    signature('Signature left', [24, 222, 64, 30], 'Rana Al-Saud · Chief Executive Officer', 'رنا آل سعود · الرئيس التنفيذي', '#e2e8f0'),
-    signature('Signature right', [122, 222, 64, 30], 'Khalid Nasser · HR Director', 'خالد ناصر · مدير الموارد البشرية', '#e2e8f0'),
-    qr('QR code', [94, 258, 22, 22], '{{certificate.verify_url}}', '#0f172a', gold),
+    text('Presented to', [20, 118, 170, 8], 'Presented to', 'تُمنح إلى', { fontSize: 11, color: '#cfc6b4', align: 'center' }),
+    text('Name', [20, 128, 170, 20], '{{award.name}}', '{{award.name}}', { fontFamily: 'Fraunces', fontSize: 32, fontWeight: 500, italic: true, color: gold, align: 'center' }),
+    text('Department', [20, 149, 170, 8], '{{award.department}} · {{award.month}}', '{{award.department}} · {{award.month}}', { fontSize: 11, color: '#ece4d3', align: 'center' }),
+    text('Citation', [32, 164, 146, 34], '{{award.citation}}', '{{award.citation}}', { fontSize: 11, italic: true, color: '#cfc6b4', align: 'center', fit: 'wrap', lineHeight: 1.6 }),
+    { ...signature('Signature left', [24, 222, 64, 30], 'Rana Al-Saud · Chief Executive Officer', 'رنا آل سعود · الرئيس التنفيذي', '#ece4d3'), assetId: 'demo-signature-light' },
+    { ...signature('Signature right', [122, 222, 64, 30], 'Khalid Nasser · HR Director', 'خالد ناصر · مدير الموارد البشرية', '#ece4d3'), assetId: 'demo-signature-light' },
+    qr('QR code', [94, 258, 22, 22], '{{certificate.verify_url}}', '#1b1813', gold),
   ]
   return {
     id: 'award',

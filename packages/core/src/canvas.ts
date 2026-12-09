@@ -27,8 +27,11 @@ const STYLE = `.qd-stage{position:relative;width:100%;height:100%;overflow:auto;
    full-page frame never catches clicks meant for the page. */
 .qd-stage .qd-el[data-qd-locked]{pointer-events:none}
 .qd-stage .qd-el.qd-selected{outline:1px solid transparent}
-.qd-stage .qd-el:not(.qd-selected):hover{outline:1px dashed rgba(59,130,246,.7)}
-.qd-stage.qd-dropping .qd-scaler{outline:2px dashed #3b82f6;outline-offset:4px}`
+.qd-stage .qd-el:not(.qd-selected):hover{outline:1px dashed var(--qd-primary,#9a5d16)}
+.qd-stage .moveable-control-box{--moveable-color:var(--qd-primary,#9a5d16)}
+.qd-stage .moveable-control-box .moveable-line,.qd-stage .moveable-control-box .moveable-control{background:var(--qd-primary,#9a5d16)!important}
+.qd-stage .moveable-control-box .moveable-control{border-color:#fff!important}
+.qd-stage.qd-dropping .qd-scaler{outline:2px dashed var(--qd-primary,#9a5d16);outline-offset:4px}`
 
 /** The drag-and-drop type a toolbar sets so the canvas knows what to add. */
 export const DRAG_TYPE = 'application/x-quartz-element'

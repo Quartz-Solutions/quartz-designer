@@ -3,7 +3,7 @@ import { createElement, createTemplate, type Template, type TextElement } from '
 /** A gold landscape certificate in English and Arabic. */
 export function sampleCertificate(): Template {
   const t = createTemplate({ kind: 'certificate' })
-  t.page.background.color = '#fffdf7'
+  t.page.background.color = '#f8f4eb'
   const text = (name: string, en: string, ar: string, y: number, h: number, size: number, weight: 400 | 700, color: string): TextElement => {
     const el = createElement('text', t) as TextElement
     Object.assign(el, { name, xMm: 30, yMm: y, wMm: 237, hMm: h })
@@ -12,7 +12,7 @@ export function sampleCertificate(): Template {
     return el
   }
   const border = createElement('shape', t)
-  if (border.type === 'shape') Object.assign(border, { name: 'Border', shape: 'rect', xMm: 7, yMm: 7, wMm: 283, hMm: 196, stroke: '#c9a227', strokeWidthMm: 1.6, borderStyle: 'double', locked: true })
+  if (border.type === 'shape') Object.assign(border, { name: 'Border', shape: 'rect', xMm: 7, yMm: 7, wMm: 283, hMm: 196, stroke: '#9a5d16', strokeWidthMm: 1.6, borderStyle: 'double', locked: true })
   const logo = createElement('logo', t)
   Object.assign(logo, { xMm: 128.5, yMm: 18, wMm: 40, hMm: 16 })
   const qr = createElement('qr', t)
@@ -27,7 +27,7 @@ export function sampleCertificate(): Template {
     logo,
     text('Title', 'CERTIFICATE OF COMPLETION', 'شهادة إتمام', 44, 18, 30, 700, '#1f2937'),
     text('Lead line', 'This certifies that', 'نشهد بأن', 68, 9, 13, 400, '#4b5563'),
-    text('Recipient name', '{{recipient.name}}', '{{recipient.name}}', 80, 20, 30, 700, '#16787f'),
+    text('Recipient name', '{{recipient.name}}', '{{recipient.name}}', 80, 20, 30, 700, '#9a5d16'),
     text('Activity', 'has completed {{activity.title}} on {{issued_at}}', 'قد أتمّ {{activity.title}} بتاريخ {{issued_at}}', 104, 16, 13, 400, '#374151'),
     sig,
     qr,
@@ -43,5 +43,11 @@ export async function uploadInBrowser(file: File): Promise<{ id: string; url: st
 
 /** Served by the demo (public/). The renderer accepts http(s) and same-site URLs, never SVG data URLs. */
 export const LOGO = `${typeof location !== 'undefined' ? location.origin : ''}/logo.svg`
+/** The same wordmark for dark backgrounds. */
+export const LOGO_LIGHT = `${typeof location !== 'undefined' ? location.origin : ''}/logo-light.svg`
 /** A sample signature image, known to the designer as the asset 'demo-signature'. */
-export const DEMO_ASSETS: Record<string, string> = { 'demo-signature': `${typeof location !== 'undefined' ? location.origin : ''}/signature.svg` }
+export const DEMO_ASSETS: Record<string, string> = {
+  'demo-signature': `${typeof location !== 'undefined' ? location.origin : ''}/signature.svg`,
+  'demo-logo-light': LOGO_LIGHT,
+  'demo-signature-light': `${typeof location !== 'undefined' ? location.origin : ''}/signature-light.svg`,
+}

@@ -104,7 +104,8 @@ export function elementInnerHtml(el: DesignElement, template: Template, options:
         `font-family:${fontStack(String(s.fontFamily))}`,
         `font-size:${pt(s.fontSize)}`,
         `font-weight:${oneOf(String(s.fontWeight), ['400', '500', '600', '700'] as const, '400')}`,
-        s.italic ? 'font-style:italic' : '',
+        // Arabic and Hebrew scripts have no italic; a slanted fallback looks broken.
+        s.italic && !isRtl(options.locale) ? 'font-style:italic' : '',
         `color:${col(s.color, '#111111')}`,
         `line-height:${num(s.lineHeight, 1.25)}`,
         num(s.letterSpacing) ? `letter-spacing:${num(s.letterSpacing)}pt` : '',
@@ -156,9 +157,9 @@ export function pageCss(template: Template, options: Pick<RenderOptions, 'resolv
 .qd-el{position:absolute}
 .qd-text{width:100%;height:100%;display:flex;align-items:center;overflow:hidden}
 .qd-text-in{width:100%;white-space:pre-wrap;overflow-wrap:anywhere}
-.qd-var{background:rgba(22,120,127,.12);color:inherit;border-radius:2px;outline:1px dashed rgba(22,120,127,.5);outline-offset:-1px}
+.qd-var{background:rgba(223,170,91,.18);color:inherit;outline:1px dashed rgba(154,93,22,.55);outline-offset:-1px}
 .qd-img{width:100%;height:100%;display:block}
-.qd-placeholder{width:100%;height:100%;display:grid;place-items:center;border:1px dashed #9ca3af;color:#6b7280;font:10pt system-ui,sans-serif;background:rgba(156,163,175,.08)}
+.qd-placeholder{width:100%;height:100%;display:grid;place-items:center;border:1px dashed rgba(27,24,19,.3);color:rgba(27,24,19,.55);font:10pt system-ui,sans-serif;background:rgba(27,24,19,.04)}
 .qd-sig{width:100%;height:100%;display:flex;flex-direction:column}
 .qd-sig-img{flex:1;min-height:0}
 .qd-sig-line{border-top:0.3mm solid #374151;margin:0.6mm 0}
