@@ -2,7 +2,7 @@
 export const LABELS = {
   en: {
     text: 'Text', image: 'Image', logo: 'Logo', signature: 'Signature', qr: 'QR code', shape: 'Shape',
-    add: 'Add', layers: 'Layers', page: 'Page', properties: 'Properties', noLayers: 'Nothing on the page yet. Add text, an image or a QR code.',
+    add: 'Add', dragHint: 'click to add, or drag onto the page', layers: 'Layers', page: 'Page', properties: 'Properties', noLayers: 'Nothing on the page yet. Add text, an image or a QR code.',
     variables: 'Variables', sample: 'Sample data', undo: 'Undo', redo: 'Redo', language: 'Language being edited',
     size: 'Size', orientation: 'Orientation', portrait: 'Portrait', landscape: 'Landscape', custom: 'Custom', widthMm: 'Width (mm)', heightMm: 'Height (mm)',
     background: 'Background', backgroundImage: 'Background image', upload: 'Upload image', replace: 'Replace', remove: 'Remove', mirrorRtl: 'Mirror layout for right-to-left languages',
@@ -20,7 +20,7 @@ export const LABELS = {
   },
   ar: {
     text: 'نص', image: 'صورة', logo: 'الشعار', signature: 'توقيع', qr: 'رمز QR', shape: 'شكل',
-    add: 'إضافة', layers: 'الطبقات', page: 'الصفحة', properties: 'الخصائص', noLayers: 'لا شيء على الصفحة بعد. أضف نصًا أو صورة أو رمز QR.',
+    add: 'إضافة', dragHint: 'انقر للإضافة أو اسحبه إلى الصفحة', layers: 'الطبقات', page: 'الصفحة', properties: 'الخصائص', noLayers: 'لا شيء على الصفحة بعد. أضف نصًا أو صورة أو رمز QR.',
     variables: 'المتغيرات', sample: 'بيانات تجريبية', undo: 'تراجع', redo: 'إعادة', language: 'اللغة التي تحررها',
     size: 'المقاس', orientation: 'الاتجاه', portrait: 'طولي', landscape: 'عرضي', custom: 'مخصص', widthMm: 'العرض (مم)', heightMm: 'الارتفاع (مم)',
     background: 'الخلفية', backgroundImage: 'صورة الخلفية', upload: 'رفع صورة', replace: 'استبدال', remove: 'إزالة', mirrorRtl: 'اعكس التصميم للغات من اليمين لليسار',

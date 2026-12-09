@@ -149,6 +149,14 @@ describe('QuartzEditor', () => {
     expect(editor.selectedId).toBeNull()
   })
 
+  it('adds a dropped element centred on the drop point and keeps it on the page', () => {
+    const editor = new QuartzEditor(createTemplate())
+    const qr = editor.add('qr', { xMm: 100, yMm: 50 }, 'center')
+    expect([qr.xMm, qr.yMm]).toEqual([86, 36])
+    const edge = editor.add('qr', { xMm: 296, yMm: 209 }, 'center')
+    expect([edge.xMm, edge.yMm]).toEqual([269, 182])
+  })
+
   it('switches language only to one the template has', () => {
     const editor = new QuartzEditor(createTemplate({ locales: ['en', 'ar'] }))
     editor.setLocale('fr')

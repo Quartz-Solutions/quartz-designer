@@ -1,7 +1,7 @@
 import Moveable from 'moveable'
 import type { QuartzEditor } from './editor'
 import { displayX, fitText, isRtl, pageCss, renderPage } from './render'
-import type { AssetResolver, DesignElement, VariableData } from './types'
+import type { AssetResolver, DesignElement, ElementType, VariableData } from './types'
 import { sampleData } from './variables'
 
 /** CSS pixels per millimetre (96 dpi). */
@@ -23,9 +23,15 @@ const STYLE = `.qd-stage{position:relative;width:100%;height:100%;overflow:auto;
 .qd-sheet{position:relative;margin:0 auto}
 .qd-scaler{position:absolute;left:0;top:0;transform-origin:0 0;box-shadow:0 6px 24px rgba(0,0,0,.14)}
 .qd-stage .qd-el{cursor:move}
-.qd-stage .qd-el[data-qd-locked]{cursor:default}
+/* Locked layers are click-through (pick them in the layers list), so a locked
+   full-page frame never catches clicks meant for the page. */
+.qd-stage .qd-el[data-qd-locked]{pointer-events:none}
 .qd-stage .qd-el.qd-selected{outline:1px solid transparent}
-.qd-stage .qd-el:not(.qd-selected):hover{outline:1px dashed rgba(59,130,246,.7)}`
+.qd-stage .qd-el:not(.qd-selected):hover{outline:1px dashed rgba(59,130,246,.7)}
+.qd-stage.qd-dropping .qd-scaler{outline:2px dashed #3b82f6;outline-offset:4px}`
+
+/** The drag-and-drop type a toolbar sets so the canvas knows what to add. */
+export const DRAG_TYPE = 'application/x-quartz-element'
 
 /**
  * Draws the editor's page into a container and lets people select, drag,
@@ -41,7 +47,8 @@ export class QuartzCanvas {
   private zoomValue = 1
   private resize: ResizeObserver | null = null
   private off: Array<() => void> = []
-  private start: { x: number; y: number; w: number; h: number } | null = null
+  /** The box of the element being dragged, taken from the gesture's own target. */
+  private start: { id: string; x: number; y: number; w: number; h: number } | null = null
 
   constructor(private container: HTMLElement, private editor: QuartzEditor, private options: CanvasOptions = {}) {
     const doc = container.ownerDocument
@@ -134,6 +141,18 @@ export class QuartzCanvas {
     this.updateTarget()
   }
 
+  /** A screen point as page millimetres (mirrored for right-to-left), or null off the page. */
+  pointToMm(clientX: number, clientY: number): { xMm: number; yMm: number } | null {
+    const r = this.scaler.getBoundingClientRect()
+    if (!r.width) return null
+    const { widthMm, heightMm } = this.editor.template.page
+    let xMm = ((clientX - r.left) / r.width) * widthMm
+    const yMm = ((clientY - r.top) / r.height) * heightMm
+    if (xMm < 0 || yMm < 0 || xMm > widthMm || yMm > heightMm) return null
+    if (this.mirrored()) xMm = widthMm - xMm
+    return { xMm, yMm }
+  }
+
   private nodeOf(id: string | null): HTMLElement | null {
     if (!id) return null
     for (const node of this.scaler.querySelectorAll<HTMLElement>('.qd-el')) if (node.dataset.qdId === id) return node
@@ -173,12 +192,17 @@ export class QuartzCanvas {
 
   private bindMoveable(): void {
     const m = this.moveable
-    const begin = () => {
-      const el = this.editor.selected
-      if (!el) return
-      this.start = { x: displayX(el, this.editor.template, this.editor.locale) * PX_PER_MM, y: el.yMm * PX_PER_MM, w: el.wMm * PX_PER_MM, h: Math.max(el.hMm, 0.1) * PX_PER_MM }
+    const begin = (e: { target: HTMLElement | SVGElement }) => {
+      const el = this.editor.element((e.target as HTMLElement).dataset?.qdId ?? '')
+      if (!el) {
+        this.start = null
+        return
+      }
+      this.start = { id: el.id, x: displayX(el, this.editor.template, this.editor.locale) * PX_PER_MM, y: el.yMm * PX_PER_MM, w: el.wMm * PX_PER_MM, h: Math.max(el.hMm, 0.1) * PX_PER_MM }
       this.editor.beginGesture()
     }
+    /** The element this gesture started on, never whatever is selected now. */
+    const target = () => (this.start ? this.editor.element(this.start.id) : null)
     const finish = () => {
       this.start = null
       this.editor.endGesture()
@@ -189,7 +213,7 @@ export class QuartzCanvas {
       ;(e.target as HTMLElement).style.transform = e.transform
     })
     m.on('dragEnd', (e) => {
-      const el = this.editor.selected
+      const el = target()
       const last = e.lastEvent as { beforeTranslate?: number[] } | undefined
       if (el && this.start && last?.beforeTranslate) {
         const [tx = 0, ty = 0] = last.beforeTranslate
@@ -199,7 +223,7 @@ export class QuartzCanvas {
     })
 
     m.on('resizeStart', (e) => {
-      begin()
+      begin(e)
       e.setOrigin(['%', '%'])
     })
     m.on('resize', (e) => {
@@ -209,7 +233,7 @@ export class QuartzCanvas {
       t.style.transform = e.drag.transform
     })
     m.on('resizeEnd', (e) => {
-      const el = this.editor.selected
+      const el = target()
       const last = e.lastEvent as { width: number; height: number; drag: { beforeTranslate: number[] } } | undefined
       if (el && this.start && last) {
         const [tx = 0, ty = 0] = last.drag.beforeTranslate
@@ -223,7 +247,7 @@ export class QuartzCanvas {
       ;(e.target as HTMLElement).style.transform = e.drag.transform
     })
     m.on('rotateEnd', (e) => {
-      const el = this.editor.selected
+      const el = target()
       const last = e.lastEvent as { rotation?: number } | undefined
       if (el && typeof last?.rotation === 'number') {
         const r = ((last.rotation % 360) + 360) % 360
@@ -234,7 +258,8 @@ export class QuartzCanvas {
   }
 
   private bindPointer(): void {
-    const down = (ev: PointerEvent) => {
+    const down = (ev: MouseEvent | TouchEvent) => {
+      if ('button' in ev && ev.button !== 0) return
       const target = ev.target as HTMLElement
       // Handles and guides belong to Moveable.
       if (target.closest('.moveable-control-box')) return
@@ -246,8 +271,10 @@ export class QuartzCanvas {
       const id = node.dataset.qdId ?? null
       if (id !== this.editor.selectedId) {
         this.editor.select(id)
-        // Start dragging at once, without a second press.
-        if (!this.editor.selected?.locked) this.moveable.dragStart(ev)
+        // Press and drag in one go: this first press moves the element itself.
+        // Later presses on the selected element go to Moveable (snap, resize, rotate).
+        const el = id ? this.editor.element(id) : null
+        if (el && !el.locked) this.pressDrag(el, node, ev)
       }
     }
     const key = (ev: KeyboardEvent) => {
@@ -270,9 +297,89 @@ export class QuartzCanvas {
         this.editor.duplicate(el.id)
       } else if (ev.key === 'Escape') this.editor.select(null)
     }
-    this.stage.addEventListener('pointerdown', down)
+    // Elements dragged in from a toolbar (HTML drag and drop).
+    const TYPES = ['text', 'image', 'logo', 'signature', 'qr', 'shape']
+    const accepts = (ev: DragEvent) => !!ev.dataTransfer && Array.from(ev.dataTransfer.types).includes(DRAG_TYPE)
+    const over = (ev: DragEvent) => {
+      if (!accepts(ev)) return
+      ev.preventDefault()
+      ev.dataTransfer!.dropEffect = 'copy'
+      this.stage.classList.add('qd-dropping')
+    }
+    const leave = (ev: DragEvent) => {
+      if (!this.stage.contains(ev.relatedTarget as Node | null)) this.stage.classList.remove('qd-dropping')
+    }
+    const drop = (ev: DragEvent) => {
+      this.stage.classList.remove('qd-dropping')
+      if (!accepts(ev)) return
+      ev.preventDefault()
+      const type = ev.dataTransfer!.getData(DRAG_TYPE)
+      if (!TYPES.includes(type)) return
+      const at = this.pointToMm(ev.clientX, ev.clientY) ?? { xMm: this.editor.template.page.widthMm / 2, yMm: this.editor.template.page.heightMm / 2 }
+      this.editor.add(type as ElementType, at, 'center')
+      this.stage.focus()
+    }
+    this.stage.addEventListener('dragover', over)
+    this.stage.addEventListener('dragleave', leave)
+    this.stage.addEventListener('drop', drop)
+    this.off.push(() => this.stage.removeEventListener('dragover', over), () => this.stage.removeEventListener('dragleave', leave), () => this.stage.removeEventListener('drop', drop))
+
+    this.stage.addEventListener('mousedown', down)
+    this.stage.addEventListener('touchstart', down, { passive: true })
     this.stage.addEventListener('keydown', key)
-    this.off.push(() => this.stage.removeEventListener('pointerdown', down), () => this.stage.removeEventListener('keydown', key))
+    this.off.push(() => this.stage.removeEventListener('mousedown', down), () => this.stage.removeEventListener('touchstart', down), () => this.stage.removeEventListener('keydown', key))
+  }
+
+  /**
+   * Moves an element that was not selected yet, straight from the press that
+   * selected it. Moves under 3 px are a click, not a drag.
+   */
+  private pressDrag(el: DesignElement, node: HTMLElement, ev: MouseEvent | TouchEvent): void {
+    const point = (e: MouseEvent | TouchEvent) => ('touches' in e ? (e.touches[0] ?? e.changedTouches[0]) : e) as { clientX: number; clientY: number } | undefined
+    const first = point(ev)
+    if (!first) return
+    const win = this.stage.ownerDocument.defaultView ?? window
+    const zoom = this.zoomValue || 1
+    const start = { x: displayX(el, this.editor.template, this.editor.locale) * PX_PER_MM, y: el.yMm * PX_PER_MM, w: el.wMm * PX_PER_MM, h: Math.max(el.hMm, 0.1) * PX_PER_MM }
+    const rotate = el.rotation ? ` rotate(${el.rotation}deg)` : ''
+    let dx = 0
+    let dy = 0
+    let moving = false
+
+    const move = (e: MouseEvent | TouchEvent) => {
+      const p = point(e)
+      if (!p) return
+      dx = (p.clientX - first.clientX) / zoom
+      dy = (p.clientY - first.clientY) / zoom
+      if (!moving && Math.hypot(dx, dy) < 3) return
+      if (!moving) {
+        moving = true
+        this.editor.beginGesture()
+      }
+      if (e.cancelable) e.preventDefault()
+      // Keep the element on the page while it follows the pointer.
+      const { widthMm, heightMm } = this.editor.template.page
+      dx = Math.min(Math.max(dx, -start.x), widthMm * PX_PER_MM - start.x - start.w)
+      dy = Math.min(Math.max(dy, -start.y), heightMm * PX_PER_MM - start.y - start.h)
+      node.style.transform = `translate(${dx}px, ${dy}px)${rotate}`
+      this.moveable.updateRect()
+    }
+    const up = () => {
+      win.removeEventListener('mousemove', move)
+      win.removeEventListener('touchmove', move)
+      win.removeEventListener('mouseup', up)
+      win.removeEventListener('touchend', up)
+      win.removeEventListener('touchcancel', up)
+      if (!moving) return
+      const current = this.editor.element(el.id)
+      if (current) this.commitBox(current, start.x + dx, start.y + dy, start.w, start.h)
+      this.editor.endGesture()
+    }
+    win.addEventListener('mousemove', move)
+    win.addEventListener('touchmove', move, { passive: false })
+    win.addEventListener('mouseup', up)
+    win.addEventListener('touchend', up)
+    win.addEventListener('touchcancel', up)
   }
 
   destroy(): void {

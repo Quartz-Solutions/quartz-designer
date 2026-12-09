@@ -1,5 +1,6 @@
 import {
   CERTIFICATE_VARIABLES,
+  DRAG_TYPE,
   PAGE_SIZES,
   QuartzCanvas,
   QuartzEditor,
@@ -168,7 +169,13 @@ export class QuartzDesignerElement extends LitElement {
     const e = this.editor
     return html`<div class="toolbar" part="toolbar">
       <div class="group" role="group" aria-label=${t.add}>
-        ${ADDABLE.map((type) => html`<button class="btn" @click=${() => e.add(type)} title=${t[type]}>${icons[type]}<span class="lbl">${t[type]}</span></button>`)}
+        ${ADDABLE.map((type) => html`<button class="btn" draggable="true" title=${`${t[type]} — ${t.dragHint}`}
+          @click=${() => e.add(type)}
+          @dragstart=${(ev: DragEvent) => {
+            ev.dataTransfer?.setData(DRAG_TYPE, type)
+            ev.dataTransfer?.setData('text/plain', t[type])
+            if (ev.dataTransfer) ev.dataTransfer.effectAllowed = 'copy'
+          }}>${icons[type]}<span class="lbl">${t[type]}</span></button>`)}
       </div>
       <span class="grow"></span>
       ${e.template.locales.length > 1

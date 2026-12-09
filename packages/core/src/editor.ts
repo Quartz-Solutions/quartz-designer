@@ -170,8 +170,19 @@ export class QuartzEditor {
     this.emitHistory()
   }
 
-  add(type: ElementType, at?: { xMm: number; yMm: number }): DesignElement {
-    const el = createElement(type, this._template, at)
+  /**
+   * Adds an element. `at` is its top-left corner, or its centre with
+   * anchor 'center' (a drop point); it is kept inside the page.
+   */
+  add(type: ElementType, at?: { xMm: number; yMm: number }, anchor: 'start' | 'center' = 'start'): DesignElement {
+    const el = createElement(type, this._template)
+    if (at) {
+      const { widthMm, heightMm } = this._template.page
+      const x = anchor === 'center' ? at.xMm - el.wMm / 2 : at.xMm
+      const y = anchor === 'center' ? at.yMm - el.hMm / 2 : at.yMm
+      el.xMm = round(Math.min(Math.max(0, x), Math.max(0, widthMm - el.wMm)))
+      el.yMm = round(Math.min(Math.max(0, y), Math.max(0, heightMm - el.hMm)))
+    }
     this.commit((t) => t.elements.push(el))
     this.select(el.id)
     return el

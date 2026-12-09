@@ -61,6 +61,8 @@ export const styles = css`
   button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--_primary); outline-offset: 1px; }
   .btn { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border: 1px solid var(--_border); border-radius: 6px; background: var(--_surface); white-space: nowrap; }
   .btn:hover:not(:disabled) { border-color: var(--_primary); color: var(--_primary); }
+  .group .btn { cursor: grab; }
+  .group .btn:active { cursor: grabbing; }
   .btn.block { width: 100%; justify-content: center; margin-top: 10px; }
   .btn.danger { color: var(--_danger); border-color: var(--_danger); }
   .icon { display: inline-grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 6px; background: transparent; color: var(--_muted); }
