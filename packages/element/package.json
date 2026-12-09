@@ -1,6 +1,6 @@
 {
   "name": "@quartz-solutions/designer-element",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "<quartz-designer>: the Quartz-Designer editor as a web component, for any framework or plain HTML.",
   "license": "MIT",
   "type": "module",

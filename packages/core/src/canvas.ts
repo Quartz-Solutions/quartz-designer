@@ -17,6 +17,11 @@ export interface CanvasOptions {
   placeholders?: { image?: string; logo?: string; signature?: string }
   /** Space around the page, in pixels. */
   padding?: number
+  /**
+   * Rotation snaps to this many degrees; 0 turns rotating off. Hosts whose
+   * PDF engine only turns boxes in quarter turns pass 90. Default 1.
+   */
+  rotationStep?: number
 }
 
 const STYLE = `.qd-stage{position:relative;width:100%;height:100%;overflow:auto;outline:none}
@@ -79,7 +84,7 @@ export class QuartzCanvas {
       snapThreshold: 6,
       isDisplaySnapDigit: false,
       origin: false,
-      throttleRotate: 1,
+      throttleRotate: Math.max(1, options.rotationStep ?? 1),
       renderDirections: ['nw', 'n', 'ne', 'w', 'e', 'sw', 's', 'se'],
     })
     this.bindMoveable()
@@ -172,7 +177,8 @@ export class QuartzCanvas {
     const editable = !!node && !!el && !el.locked
     this.moveable.target = editable ? node : null
     this.moveable.keepRatio = el?.type === 'qr'
-    this.moveable.rotatable = el?.type !== 'qr'
+    this.moveable.rotatable = el?.type !== 'qr' && (this.options.rotationStep ?? 1) > 0
+    this.moveable.throttleRotate = Math.max(1, this.options.rotationStep ?? 1)
     const page = this.scaler.querySelector<HTMLElement>('.qd-page')
     this.moveable.elementGuidelines = [
       ...(page ? [page] : []),
@@ -255,7 +261,8 @@ export class QuartzCanvas {
       const el = target()
       const last = e.lastEvent as { rotation?: number } | undefined
       if (el && typeof last?.rotation === 'number') {
-        const r = ((last.rotation % 360) + 360) % 360
+        const step = Math.max(1, this.options.rotationStep ?? 1)
+        const r = ((Math.round(last.rotation / step) * step % 360) + 360) % 360
         this.editor.setBox(el.id, { rotation: r > 180 ? r - 360 : r })
       } else this.render()
       finish()

@@ -1,6 +1,6 @@
 {
   "name": "@quartz-solutions/designer-vue",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Vue 3 component for Quartz-Designer: <QuartzDesigner v-model=\"template\" />.",
   "license": "MIT",
   "type": "module",

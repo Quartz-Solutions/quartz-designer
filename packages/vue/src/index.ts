@@ -5,6 +5,7 @@ import { defineComponent, h, onBeforeUnmount, onMounted, ref, shallowRef, watch,
 
 export type { Labels, UploadAsset }
 export * from '@quartz-solutions/designer-core'
+export { useDesigner, QuartzCanvasView, type DesignerState } from './headless'
 
 /**
  * <QuartzDesigner v-model="template" />: the Vue face of <quartz-designer>.

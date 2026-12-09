@@ -28,3 +28,23 @@ Props: `modelValue`, `locale`, `uiLocale`, `variables`, `sample`, `assets`, `upl
 Full documentation: https://github.com/Quartz-Solutions/quartz-designer
 
 MIT © Quartz Solutions
+
+## Headless: your own panels
+
+Keep your app's look by drawing the toolbar, layers and properties yourself. `useDesigner()` gives the editor as Vue state; `<QuartzCanvasView>` draws only the page.
+
+```vue
+<script setup lang="ts">
+import { createTemplate, QuartzCanvasView, useDesigner } from '@quartz-solutions/designer-vue'
+
+const d = useDesigner(createTemplate())
+</script>
+
+<template>
+  <MyToolbar @add="(type) => d.editor.add(type)" :can-undo="d.canUndo.value" @undo="d.editor.undo()" />
+  <QuartzCanvasView :editor="d.editor" :rotation-step="90" />
+  <MyProperties v-if="d.selected.value" :element="d.selected.value" @change="(p) => d.editor.update(d.selectedId.value!, p)" />
+</template>
+```
+
+`rotationStep` snaps rotation (90 for PDF engines that only turn in quarter turns; 0 turns rotating off).
