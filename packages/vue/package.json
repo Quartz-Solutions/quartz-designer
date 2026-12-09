@@ -7,16 +7,32 @@
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
-  "files": ["dist"],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
   "sideEffects": false,
   "scripts": {
     "build": "vite build && tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json"
   },
-  "peerDependencies": { "vue": "^3.3.0" },
+  "peerDependencies": {
+    "vue": "^3.3.0"
+  },
   "dependencies": {
     "@quartz-designer/core": "workspace:^",
     "@quartz-designer/element": "workspace:^"
-  }
+  },
+  "author": "Quartz Solutions",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Quartz-Solutions/quartz-designer.git",
+    "directory": "packages/vue"
+  },
+  "homepage": "https://github.com/Quartz-Solutions/quartz-designer#readme"
 }

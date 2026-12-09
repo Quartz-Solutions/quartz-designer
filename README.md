@@ -77,4 +77,4 @@ pnpm build
 
 ## Licence
 
-MIT © Obaida Attaee
+MIT © Quartz Solutions
