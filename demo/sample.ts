@@ -41,4 +41,7 @@ export async function uploadInBrowser(file: File): Promise<{ id: string; url: st
   return { id: `local_${Date.now()}`, url: URL.createObjectURL(file) }
 }
 
-export const LOGO = `data:image/svg+xml;base64,${btoa('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 64"><rect width="160" height="64" rx="10" fill="#16787f"/><text x="80" y="41" font-family="Arial" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">QUARTZ</text></svg>')}`
+/** Served by the demo (public/). The renderer accepts http(s) and same-site URLs, never SVG data URLs. */
+export const LOGO = `${typeof location !== 'undefined' ? location.origin : ''}/logo.svg`
+/** A sample signature image, known to the designer as the asset 'demo-signature'. */
+export const DEMO_ASSETS: Record<string, string> = { 'demo-signature': `${typeof location !== 'undefined' ? location.origin : ''}/signature.svg` }

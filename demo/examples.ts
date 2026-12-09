@@ -50,7 +50,7 @@ function logo(box: Box): DesignElement {
   return { ...base('Logo', box), type: 'logo', fit: 'contain' }
 }
 function signature(name: string, box: Box, en: string, ar: string, color = '#374151'): SignatureElement {
-  return { ...base(name, box), type: 'signature', assetId: null, caption: { en, ar }, style: { fontFamily: 'Inter', fontSize: 8, color } }
+  return { ...base(name, box), type: 'signature', assetId: 'demo-signature', caption: { en, ar }, style: { fontFamily: 'Inter', fontSize: 8, color } }
 }
 function page(widthMm: number, heightMm: number, kind: string, background = '#ffffff'): Template {
   const t = createTemplate({ kind })

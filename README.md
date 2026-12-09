@@ -6,6 +6,8 @@ and the same HTML renderer for the editor and the PDF.
 
 Works in any framework, or none.
 
+<p align="center"><img src="docs/demo.webp" alt="Quartz-Designer: example gallery, drag-and-drop editor, variables with sample data, Arabic layout and eight ready designs" width="960"></p>
+
 | Package | What it is |
 |---|---|
 | `@quartz-designer/core` | Framework-free engine: template schema, validator, HTML renderer, editor state with undo, and the canvas (drag, resize, rotate, snap via [Moveable](https://github.com/daybrush/moveable)). `@quartz-designer/core/render` is the server-safe part (no DOM editor). |

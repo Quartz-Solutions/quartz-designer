@@ -2,7 +2,7 @@
 import { QuartzDesigner, renderDocument, validateTemplate, type Template } from '@quartz-designer/vue'
 import { computed, ref, shallowRef, watch, watchEffect } from 'vue'
 import { EXAMPLES, sampleOf, type Example } from './examples'
-import { LOGO, uploadInBrowser } from './sample'
+import { DEMO_ASSETS, LOGO, uploadInBrowser } from './sample'
 import Thumb from './Thumb.vue'
 
 type Ui = 'en' | 'ar'
@@ -12,7 +12,7 @@ const template = ref<Template>(structuredClone(current.value.template))
 const locale = ref('en')
 const ui = ref<Ui>('en')
 const theme = ref<'' | 'light' | 'dark'>('')
-const assets = ref<Record<string, string>>({})
+const assets = ref<Record<string, string>>({ ...DEMO_ASSETS })
 const notice = ref('')
 const fileInput = ref<HTMLInputElement | null>(null)
 

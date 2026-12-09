@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { fitText, pageCss, renderPage, type Template, type VariableData } from '@quartz-designer/core'
 import { onMounted, ref, watch } from 'vue'
-import { LOGO } from './sample'
+import { DEMO_ASSETS, LOGO } from './sample'
 
 /**
  * A live thumbnail of a design: the real renderer with sample data, inside
@@ -21,7 +21,7 @@ function draw() {
   const height = heightMm * PX_PER_MM * scale
   el.style.width = `${width}px`
   el.style.height = `${height}px`
-  root.innerHTML = `<style>${pageCss(props.template)} :host{direction:ltr} .wrap{transform:scale(${scale});transform-origin:0 0;width:max-content;direction:ltr}</style><div class="wrap">${renderPage(props.template, { locale: props.locale, data: props.sample, mode: 'final', logoUrl: LOGO })}</div>`
+  root.innerHTML = `<style>${pageCss(props.template)} :host{direction:ltr} .wrap{transform:scale(${scale});transform-origin:0 0;width:max-content;direction:ltr}</style><div class="wrap">${renderPage(props.template, { locale: props.locale, data: props.sample, mode: 'final', logoUrl: LOGO, resolveAsset: (id) => DEMO_ASSETS[id] ?? null })}</div>`
   fitText(root)
 }
 
