@@ -1,0 +1,24 @@
+{
+  "name": "@quartz-designer/element",
+  "version": "0.1.0",
+  "description": "<quartz-designer>: the Quartz-Designer editor as a web component, for any framework or plain HTML.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    "./define": { "types": "./dist/define.d.ts", "import": "./dist/define.js" }
+  },
+  "files": ["dist"],
+  "sideEffects": ["./dist/define.js"],
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@quartz-designer/core": "workspace:^",
+    "lit": "^3.3.0"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "@quartz-designer/core",
+  "version": "0.1.0",
+  "description": "Framework-free engine of Quartz-Designer: template schema, validator, HTML renderer and the drag-and-drop canvas.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    "./render": { "types": "./dist/render-entry.d.ts", "import": "./dist/render-entry.js" }
+  },
+  "files": ["dist"],
+  "sideEffects": false,
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "moveable": "^0.53.0",
+    "qrcode-generator": "^2.0.4"
+  }
+}

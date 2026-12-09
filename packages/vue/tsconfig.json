@@ -1,0 +1,5 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": { "noEmit": true, "paths": { "@quartz-designer/core": ["../core/src/index.ts"], "@quartz-designer/element": ["../element/src/index.ts"] } },
+  "include": ["src"]
+}

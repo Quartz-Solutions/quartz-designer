@@ -1,0 +1,41 @@
+/** Every word the editor shows. Hosts may override any of them with `labels`. */
+export const LABELS = {
+  en: {
+    text: 'Text', image: 'Image', logo: 'Logo', signature: 'Signature', qr: 'QR code', shape: 'Shape',
+    add: 'Add', layers: 'Layers', page: 'Page', properties: 'Properties', noLayers: 'Nothing on the page yet. Add text, an image or a QR code.',
+    variables: 'Variables', sample: 'Sample data', undo: 'Undo', redo: 'Redo', language: 'Language being edited',
+    size: 'Size', orientation: 'Orientation', portrait: 'Portrait', landscape: 'Landscape', custom: 'Custom', widthMm: 'Width (mm)', heightMm: 'Height (mm)',
+    background: 'Background', backgroundImage: 'Background image', upload: 'Upload image', replace: 'Replace', remove: 'Remove', mirrorRtl: 'Mirror layout for right-to-left languages',
+    name: 'Name', x: 'X (mm)', y: 'Y (mm)', w: 'Width (mm)', h: 'Height (mm)', rotation: 'Rotation (°)',
+    lock: 'Lock', unlock: 'Unlock', hide: 'Hide', show: 'Show', front: 'Bring forward', back: 'Send backward', duplicate: 'Duplicate', delete: 'Delete',
+    content: 'Text', insertVariable: 'Insert variable', font: 'Font', fontSize: 'Size (pt)', weight: 'Weight', regular: 'Regular', medium: 'Medium', semibold: 'Semi-bold', bold: 'Bold', italic: 'Italic',
+    color: 'Colour', align: 'Align', start: 'Start', center: 'Centre', end: 'End', lineHeight: 'Line height', letterSpacing: 'Letter spacing (pt)',
+    fit: 'Long text', shrink: 'Shrink to fit the box', wrap: 'Keep the size', fitMode: 'Fit', contain: 'Show all', cover: 'Fill the box', opacity: 'Opacity',
+    caption: 'Name and title', qrValue: 'QR content', qrBackground: 'Background', qrHint: 'Usually the verification link. Keep it at least 20 mm wide so phones can read it.',
+    logoHint: 'Shows the organisation logo supplied by the app.', shapeKind: 'Shape', rect: 'Rectangle', line: 'Line', ellipse: 'Ellipse',
+    stroke: 'Border colour', strokeWidth: 'Border width (mm)', borderStyle: 'Border style', solid: 'Solid', double: 'Double', dashed: 'Dashed', fill: 'Fill', none: 'None', radius: 'Corner radius (mm)',
+    uploading: 'Uploading…', uploadFailed: 'The image could not be uploaded.', noUpload: 'Uploading is not set up in this app.',
+    placeholderImage: 'Image', placeholderLogo: 'Logo', placeholderSignature: 'Signature',
+    langNames: { en: 'EN', ar: 'عربي' } as Record<string, string>,
+  },
+  ar: {
+    text: 'نص', image: 'صورة', logo: 'الشعار', signature: 'توقيع', qr: 'رمز QR', shape: 'شكل',
+    add: 'إضافة', layers: 'الطبقات', page: 'الصفحة', properties: 'الخصائص', noLayers: 'لا شيء على الصفحة بعد. أضف نصًا أو صورة أو رمز QR.',
+    variables: 'المتغيرات', sample: 'بيانات تجريبية', undo: 'تراجع', redo: 'إعادة', language: 'اللغة التي تحررها',
+    size: 'المقاس', orientation: 'الاتجاه', portrait: 'طولي', landscape: 'عرضي', custom: 'مخصص', widthMm: 'العرض (مم)', heightMm: 'الارتفاع (مم)',
+    background: 'الخلفية', backgroundImage: 'صورة الخلفية', upload: 'رفع صورة', replace: 'استبدال', remove: 'إزالة', mirrorRtl: 'اعكس التصميم للغات من اليمين لليسار',
+    name: 'الاسم', x: 'س (مم)', y: 'ص (مم)', w: 'العرض (مم)', h: 'الارتفاع (مم)', rotation: 'الدوران (°)',
+    lock: 'قفل', unlock: 'فتح القفل', hide: 'إخفاء', show: 'إظهار', front: 'إلى الأمام', back: 'إلى الخلف', duplicate: 'تكرار', delete: 'حذف',
+    content: 'النص', insertVariable: 'إدراج متغير', font: 'الخط', fontSize: 'الحجم (نقطة)', weight: 'السماكة', regular: 'عادي', medium: 'متوسط', semibold: 'شبه عريض', bold: 'عريض', italic: 'مائل',
+    color: 'اللون', align: 'المحاذاة', start: 'البداية', center: 'الوسط', end: 'النهاية', lineHeight: 'ارتفاع السطر', letterSpacing: 'تباعد الأحرف (نقطة)',
+    fit: 'النص الطويل', shrink: 'صغّره ليتسع في المربع', wrap: 'أبقِ الحجم', fitMode: 'الملاءمة', contain: 'إظهار الكل', cover: 'ملء المربع', opacity: 'الشفافية',
+    caption: 'الاسم والمسمى', qrValue: 'محتوى الرمز', qrBackground: 'الخلفية', qrHint: 'عادةً رابط التحقق. اجعله بعرض 20 مم على الأقل لتقرأه الهواتف.',
+    logoHint: 'يعرض شعار الجهة الذي يوفره التطبيق.', shapeKind: 'الشكل', rect: 'مستطيل', line: 'خط', ellipse: 'بيضاوي',
+    stroke: 'لون الحد', strokeWidth: 'سماكة الحد (مم)', borderStyle: 'نمط الحد', solid: 'متصل', double: 'مزدوج', dashed: 'متقطع', fill: 'التعبئة', none: 'بدون', radius: 'استدارة الزوايا (مم)',
+    uploading: 'جارٍ الرفع…', uploadFailed: 'تعذّر رفع الصورة.', noUpload: 'رفع الصور غير مفعّل في هذا التطبيق.',
+    placeholderImage: 'صورة', placeholderLogo: 'الشعار', placeholderSignature: 'التوقيع',
+    langNames: { en: 'EN', ar: 'عربي' } as Record<string, string>,
+  },
+}
+
+export type Labels = typeof LABELS.en
